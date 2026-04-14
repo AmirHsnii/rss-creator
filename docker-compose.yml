@@ -1,0 +1,18 @@
+services:
+  rssro:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rssro-app
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+      - "8082:8082"
+    environment:
+      RSSRO_DB_PATH: /app/data/rssro.db
+      RSSRO_API_HOST: 0.0.0.0
+      RSSRO_API_PORT: 8082
+      RSSRO_API_BASE_URL: http://localhost:8082
+      RSSRO_LOG_LEVEL: DEBUG
+    volumes:
+      - ./data:/app/data
